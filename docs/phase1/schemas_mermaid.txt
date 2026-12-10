@@ -1,0 +1,433 @@
+================================================================================
+DOSSIER PHASE 1 : ANALYSE & FORMALISATION (METHODE APTE, AHF, DFD, SEQUENCE)
+Projet     : Application de manipulation de codes QR / EAN13
+Formation  : BUT Informatique - 3eme Annee - Groupe DEV 2 (UPJV / IUT Amiens)
+Binome     : Mathys VANHEULLE & Ethan FERREIRA-BAUDIN
+Enseignants: Bruno MARHIC (MCF 61) & Nicolas DELPECH (PAST 61)
+================================================================================
+
+
+================================================================================
+PARTIE 1 : ANALYSE DU BESOIN COURTE / METHODE APTE
+================================================================================
+
+--------------------------------------------------------------------------------
+1. VERBALISATION DU BESOIN (TEXTE OFFICIEL A INSERER AVANT LA BETE A CORNES)
+--------------------------------------------------------------------------------
+- A qui le systeme rend-il service ?
+  A l'utilisateur / operateur (gestionnaire de stock, logisticien, commercial).
+
+- Sur quoi agit-il ?
+  Sur des supports comportant des codes graphiques (QR Codes et codes-barres EAN13
+  physiques ou images) et sur les fiches produits associees.
+
+- Dans quel but ?
+  Permettre l'acquisition optique, le decodage robuste, la consultation et la
+  persistance securisee d'informations produits dans le systeme d'information.
+
+
+--------------------------------------------------------------------------------
+2. SCHEMA BETE A CORNES (CODE MERMAID)
+--------------------------------------------------------------------------------
+```mermaid
+flowchart TD
+    subgraph APTE["Methode APTE - Bete a Cornes"]
+        direction TB
+        Q1["A qui le systeme rend-il service ?<br/><b>Utilisateur / Operateur logistique et commercial</b>"]
+        Q2["Sur quoi agit-il ?<br/><b>Codes QR & EAN13 et fiches produits</b>"]
+        SYS["<b>Systeme : Application de manipulation et consultation QR / EAN13</b>"]
+        BUT["Dans quel but ?<br/><b>Permettre l'acquisition optique, le decodage robuste, la consultation et la persistance securisee d'informations produits</b>"]
+    end
+
+    Q1 --> SYS
+    Q2 --> SYS
+    SYS --> BUT
+
+    style SYS fill:#2563eb,stroke:#1d4ed8,stroke-width:2px,color:#ffffff
+    style Q1 fill:#f8fafc,stroke:#64748b,stroke-width:1px,color:#0f172a
+    style Q2 fill:#f8fafc,stroke:#64748b,stroke-width:1px,color:#0f172a
+    style BUT fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,stroke-dasharray: 5 5,color:#0f172a
+```
+
+
+--------------------------------------------------------------------------------
+3. DIAGRAMME PIEUVRE (CODE MERMAID)
+--------------------------------------------------------------------------------
+```mermaid
+graph TD
+    SYS(["<b>Application QR / EAN13</b><br/>(Systeme etudie)"])
+
+    %% Vrais Milieux exterieurs
+    USER["👤 [Utilisateur / Operateur]"]
+    CODE["📷 [Codes graphiques QR & EAN13]"]
+    SI["🏢 [Systeme d'Information / Referentiel Produit]"]
+    NAV["🌐 [Environnement Web / Navigateur Client]"]
+
+    %% Fonctions Principales
+    USER === |FP1 : Acquerir, decoder et exploiter| SYS
+    SYS === |FP1| CODE
+
+    USER === |FP2 : Consulter et historiser les donnees| SYS
+    SYS === |FP2| SI
+
+    %% Fonctions Contraintes
+    SYS --- |FC1 : S'integrer a l'environnement Web| NAV
+    SYS --- |FC2 : Tolerer les defauts physiques et optiques| CODE
+    SYS --- |FC3 : Optimiser les performances sur requetes frequentes| SYS
+    SYS --- |FC4 : Garantir la securite et l'integrite des echanges| SI
+
+    style SYS fill:#1e40af,stroke:#1e3a8a,stroke-width:3px,color:#ffffff
+    style USER fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a
+    style CODE fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a
+    style SI fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a
+    style NAV fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a
+```
+
+
+--------------------------------------------------------------------------------
+4. TABLEAU DES SERVICES FONCTIONNELS (METHODE APTE)
+--------------------------------------------------------------------------------
+| Repere | Fonction de service                                                 | Critere d'appreciation                       | Niveau attendu                     | Flexibilite |
+| :----: | :------------------------------------------------------------------ | :------------------------------------------- | :--------------------------------- | :---------: |
+|  FP1   | Permettre a l'utilisateur d'acquerir, decoder et exploiter les codes| • Taux de decodage correct                   | • >= 95% des codes conformes       |     F1      |
+|        | graphiques QR code ou EAN13                                          | • Temps de reponse global                    | • < 1.5 seconde                    |     F1      |
+|  FP2   | Permettre a l'utilisateur de consulter les fiches produits et        | • Exactitude des correspondances             | • 100% de concordance              |     F0      |
+|        | d'historiser les scans dans le Systeme d'Information                 | • Disponibilite des fiches                   | • Haute disponibilite              |     F1      |
+|  FC1   | S'adapter a l'environnement d'execution Web de l'utilisateur        | • Compatibilite navigateur                    | • Navigateurs modernes standards    |     F1      |
+|        |                                                                      | • Temps de chargement initial IHM            | • < 500 ms                         |     F1      |
+|  FC2   | Tolerer les defauts optiques et geometriques des supports physiques  | • Resistance au bruit, flous et contrastes   | • Algorithmes de filtrage adaptatif|     F1      |
+|        |                                                                      | • Types de codes supportes                   | • QR Code et EAN13 stricts         |     F0      |
+|  FC3   | Optimiser les performances et la fluidite lors de requetes repetees  | • Temps d'acces aux donnees frequentes       | • Latence quasi nulle en memoire   |     F2      |
+|        |                                                                      | • Taux de service rapide                     | • > 80% sur requetes identiques    |     F1      |
+|  FC4   | Garantir la securite, l'integrite et la coherence des donnees        | • Integrite des donnees persistees           | • Zero perte ou alteration         |     F0      |
+|        |                                                                      | • Cloisonnement des acces                    | • Aucun acces direct non controle  |     F0      |
+
+Legende des flexibilites :
+- F0 : Nulle (imperatif strict, aucune marge admise)
+- F1 : Faible (legere marge de tolerance acceptee)
+- F2 : Moyenne (niveau negociable)
+- F3 : Forte (valeur purement indicative)
+
+
+--------------------------------------------------------------------------------
+5. TABLEAU DES CONTRAINTES TECHNIQUES IMPOSEES (A DISTINGUER DES FONCTIONS)
+--------------------------------------------------------------------------------
+| Repere | Contrainte technique imposee          | Perimetre / Cible     | Justification et regle d'architecture                               |
+| :----: | :----------------------------------- | :-------------------- | :------------------------------------------------------------------ |
+|  CT1   | Point d'entree HTTP unique (Port 8080)| Reseau / Gateway      | Vu de l'hote, tout acces passe exclusivement par http://localhost:8080|
+|  CT2   | Technologies microservices           | Architecture globale  | IHM Web libre, Ambassador (Python), OCR (Python), Data Access (C#)  |
+|  CT3   | Persistance PostgreSQL               | Donnees relationnelles| Stockage persistant et securise des donnees metier et historiques   |
+|  CT4   | Decoupage et isolation stricte       | Securite applicative  | L'IHM ne doit JAMAIS acceder directement a PostgreSQL                |
+|  CT5   | Conteneurisation Docker              | Deploiement DevOps    | Images legeres et orchestration via docker-compose.yml reproductible |
+
+
+--------------------------------------------------------------------------------
+6. SCHEMA MERMAID DES CONTRAINTES TECHNIQUES (ARCHITECTURE DES CONTRAINTES)
+--------------------------------------------------------------------------------
+```mermaid
+flowchart TD
+    subgraph HOTE["Machine Hôte (Poste Utilisateur)"]
+        CLIENT["🌐 Navigateur Client / Utilisateur"]
+    end
+
+    subgraph DOCKER["Environnement Docker (Réseau Interne Sécurisé) - [CT5]"]
+        direction TB
+
+        subgraph PORTS["Point d'Entrée Unique - [CT1]"]
+            GATEWAY["🚪 Port Exposé Unique : 8080<br/><b>http://localhost:8080</b>"]
+        end
+
+        subgraph SVCS["Microservices Découplés - [CT2]"]
+            IHM["🖥️ <b>IHM Web</b><br/>(Framework Web libre)"]
+            AMB["⚡ <b>Ambassador / API</b><br/>(Python)"]
+            OCR["🔍 <b>OCR / Decode Process</b><br/>(Python)"]
+            DA["💾 <b>Data Access & Cache</b><br/>(C# / .NET)"]
+        end
+
+        subgraph BDD["Stockage Persistant - [CT3]"]
+            POSTGRES[("🐘 <b>Base PostgreSQL</b><br/>(Données & Historique)")]
+        end
+    end
+
+    CLIENT -->|Accès HTTP exclusif| GATEWAY
+    GATEWAY --> IHM
+    GATEWAY --> AMB
+
+    IHM <-->|Requêtes API via 8080| AMB
+    AMB <-->|Flux matriciel brut & décodé| OCR
+    AMB <-->|Demande et fiche produit| DA
+    DA <-->|Accès exclusif SQL| POSTGRES
+
+    %% Isolation stricte CT4
+    IHM -.->|❌ ACCÈS INTERDIT [CT4]| POSTGRES
+
+    style HOTE fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#0f172a
+    style DOCKER fill:#f1f5f9,stroke:#0284c7,stroke-width:2px,color:#0f172a
+    style GATEWAY fill:#fef08a,stroke:#ca8a04,stroke-width:2px,color:#854d0e
+    style IHM fill:#e0e7ff,stroke:#4338ca,stroke-width:2px,color:#1e1b4b
+    style AMB fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
+    style OCR fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
+    style DA fill:#ede9fe,stroke:#6d28d9,stroke-width:2px,color:#4c1d95
+    style POSTGRES fill:#fed7aa,stroke:#c2410c,stroke-width:2px,color:#7c2d12
+```
+
+
+
+================================================================================
+PARTIE 2 : ANALYSE FONCTIONNELLE DE NIVEAU 2 & SPECIFICATIONS
+================================================================================
+
+--------------------------------------------------------------------------------
+1. ARBRE HIERARCHIQUE FONCTIONNEL (A.H.F. NIVEAU 2 — CODE MERMAID)
+--------------------------------------------------------------------------------
+```mermaid
+graph TD
+    F0["<b>F0 : Gérer l'acquisition, le traitement et la consultation QR / EAN13</b>"]
+
+    %% Niveau 1 : Les 4 services du sujet
+    F1["<b>F1 : Présenter et interagir<br/>(IHM Web)</b>"]
+    F2["<b>F2 : Orchestrer les flux applicatifs<br/>(Ambassador / API)</b>"]
+    F3["<b>F3 : Extraire, décoder et normaliser<br/>(OCR Process)</b>"]
+    F4["<b>F4 : Persister et optimiser les données<br/>(Data Access)</b>"]
+
+    F0 --> F1
+    F0 --> F2
+    F0 --> F3
+    F0 --> F4
+
+    %% Niveau 2 - Verbes a l'infinitif sous F1
+    F11["F1.1 : Acquérir l'image ou saisir le code manuellement"]
+    F12["F1.2 : Émettre la demande vers le point d'entrée"]
+    F13["F1.3 : Restituer les fiches produits et notifier les statuts"]
+    F1 --> F11
+    F1 --> F12
+    F1 --> F13
+
+    %% Niveau 2 - Verbes a l'infinitif sous F2
+    F21["F2.1 : Valider la conformité des paramètres de la requête"]
+    F22["F2.2 : Coordonner les appels (OCR puis Data Access)"]
+    F23["F2.3 : Structurer et expédier la réponse JSON finale"]
+    F2 --> F21
+    F2 --> F22
+    F2 --> F23
+
+    %% Niveau 2 - Verbes a l'infinitif sous F3
+    F31["F3.1 : Prétraiter et filtrer l'image optique (Grayscale, CLAHE, Otsu)"]
+    F32["F3.2 : Détecter et décoder les symboles QR / EAN13"]
+    F33["F3.3 : Normaliser et contrôler la validité de la valeur brute"]
+    F3 --> F31
+    F3 --> F32
+    F3 --> F33
+
+    %% Niveau 2 - Verbes a l'infinitif sous F4
+    F41["F4.1 : Interroger et actualiser la mémoire temporaire (Cache)"]
+    F42["F4.2 : Extraire les références produits en base"]
+    F43["F4.3 : Enregistrer l'historique des scans et les nouveaux produits"]
+    F4 --> F41
+    F4 --> F42
+    F4 --> F43
+
+    style F0 fill:#1e3a8a,stroke:#172554,stroke-width:2px,color:#ffffff
+    style F1 fill:#0284c7,stroke:#0369a1,stroke-width:2px,color:#ffffff
+    style F2 fill:#0284c7,stroke:#0369a1,stroke-width:2px,color:#ffffff
+    style F3 fill:#0284c7,stroke:#0369a1,stroke-width:2px,color:#ffffff
+    style F4 fill:#0284c7,stroke:#0369a1,stroke-width:2px,color:#ffffff
+```
+
+
+--------------------------------------------------------------------------------
+2. FICHES DE SPECIFICATIONS FONCTIONNELLES DE NIVEAU 2 (EXIGEES PAR LA CONSIGNE)
+--------------------------------------------------------------------------------
+| ID   | Nom de la fonction                                         | Valeur ajoutée                                                     | Entrées                                     | Sorties                                      | Principe algorithmique / Règles métier                    |
+| :--: | :--------------------------------------------------------- | :----------------------------------------------------------------- | :------------------------------------------ | :------------------------------------------- | :-------------------------------------------------------- |
+| F1.1 | Acquérir l'image ou saisir le code manuellement            | Permet la capture numérique ou la saisie de secours                | Image brute (upload / caméra) ou chaîne text | Objet image binaire ou texte nettoyé         | Vérification présence fichier ou format texte             |
+| F1.2 | Émettre la demande vers le point d'entrée unique           | Encapsule l'action utilisateur en requête HTTP standardisée        | Image ou chaîne issue de F1.1               | Requête HTTP POST (multipart / JSON) vers :8080| Préparation du payload, transmission asynchrone (fetch)   |
+| F1.3 | Restituer les fiches produits et notifier les statuts      | Rendre intelligibles les données métier et les messages d'erreur    | Payload JSON consolidé retourné             | Rendu visuel IHM (carte produit, alertes UI) | Parsing JSON et binding dynamique sur le DOM              |
+| F2.1 | Valider la conformité des paramètres de la requête         | Protège les services internes contre les requêtes invalides        | Requête HTTP entrante                       | Requête validée ou code HTTP 400             | Contrôle taille (<5 Mo), type MIME et headers             |
+| F2.2 | Coordonner les appels applicatifs (OCR puis Data Access)   | Orchestre la chaîne métier séquentielle sans couplage direct       | Paramètres de requête validés               | Données consolidées de bout en bout          | Chaînage synchrone : Appel OCR -> Réception -> Appel DA   |
+| F2.3 | Structurer et expédier la réponse JSON finale              | Harmonise le schéma de réponse pour l'IHM                          | Données issues de F3 et F4                  | Réponse HTTP JSON (200, 404, 502)            | Formatage standardisé {status, code, data, timestamp}     |
+| F3.1 | Prétraiter et filtrer l'image optique                      | Améliore le contraste et la lisibilité des codes dégradés          | Matrice image brute                         | Matrice image filtrée et binarisée           | Pipeline adaptatif : Niveaux de gris -> CLAHE -> Otsu     |
+| F3.2 | Détecter et décoder les symboles QR / EAN13                | Localise les mires géométriques et extrait la charge utile brute   | Image prétraitée issue de F3.1              | Chaîne brute décodée et type de symbologie   | Détection mires -> décodage Reed-Solomon / UPC-A          |
+| F3.3 | Normaliser et contrôler la validité de la valeur brute     | Garantit la cohérence et l'intégrité de la valeur extraite         | Chaîne brute issue de F3.2                  | Valeur normalisée (GTIN-13 / payload QR)     | Contrôle clé modulo 10 (EAN13) ou validation syntaxe QR   |
+| F4.1 | Interroger et actualiser la mémoire temporaire (Cache)     | Réduit la latence et évite les accès répétés en base               | Clé produit normalisée                      | Fiche produit (HIT) ou signal MISS           | Lookup mémoire clé-valeur avec TTL et éviction LRU        |
+| F4.2 | Extraire les références produits en base                   | Récupère les données persistantes officielles du référentiel       | Clé produit normalisée                      | Enregistrement produit structuré             | Requête SQL préparée indexée sur le code produit          |
+| F4.3 | Enregistrer l'historique des scans et les nouveaux produits| Assure la traçabilité et l'enrichissement continu de la base       | ID produit, horodatage, statut              | Confirmation d'insertion SQL                 | Transaction SQL INSERT sécurisée avec commit / rollback   |
+
+
+--------------------------------------------------------------------------------
+3. LOGIGRAMME MERMAID DU PRINCIPE ALGORITHMIQUE (OCR & DATA ACCESS)
+--------------------------------------------------------------------------------
+```mermaid
+flowchart TD
+    START([Début du traitement métier]) --> P31[F3.1 : Prétraitement de l'image<br/><i>Grayscale -> CLAHE -> Otsu</i>]
+    
+    P31 --> P32{F3.2 : Détection & décodage<br/>symbole QR ou EAN13 ?}
+    
+    P32 -- Non / Échec --> ERR1[Génération erreur : Code non détecté<br/><i>Code HTTP 422</i>]
+    ERR1 --> FIN([Fin de la chaîne])
+
+    P32 -- Oui / Succès --> P33{F3.3 : Validation syntaxe<br/>& Checksum modulo 10 ?}
+    
+    P33 -- Invalide --> ERR2[Génération erreur : Checksum invalide<br/><i>Code HTTP 400</i>]
+    ERR2 --> FIN
+
+    P33 -- Valide --> P41{F4.1 : Présence en Cache mémoire<br/><i>(Cache HIT ?)</i>}
+
+    P41 -- Oui (HIT) --> RET1[Récupération instantanée<br/>depuis la mémoire temporaire]
+    RET1 --> OUT[F2.3 : Structuration réponse JSON finale]
+
+    P41 -- Non (MISS) --> P42[(F4.2 : Requêtage SQL<br/>Base PostgreSQL)]
+    
+    P42 --> P43[F4.3 : Enregistrement de l'historique du scan<br/>+ Insertion éventuelle en Cache avec TTL]
+    P43 --> OUT
+
+    OUT --> FIN
+
+    style START fill:#0284c7,stroke:#0369a1,stroke-width:2px,color:#ffffff
+    style FIN fill:#0284c7,stroke:#0369a1,stroke-width:2px,color:#ffffff
+    style P31 fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+    style P32 fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#92400e
+    style P33 fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#92400e
+    style P41 fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#92400e
+    style P42 fill:#fed7aa,stroke:#c2410c,stroke-width:2px,color:#7c2d12
+    style P43 fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#14532d
+    style RET1 fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#14532d
+    style OUT fill:#ede9fe,stroke:#6d28d9,stroke-width:2px,color:#4c1d95
+    style ERR1 fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    style ERR2 fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#991b1b
+```
+
+
+
+================================================================================
+PARTIE 3 : DFD NIVEAU 0 ET NIVEAU 1 (NORME YOURDON)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. DFD NIVEAU 0 — DIAGRAMME DE CONTEXTE (NORME YOURDON)
+--------------------------------------------------------------------------------
+```mermaid
+flowchart LR
+    USER["👤 [Utilisateur]<br/>(Entite externe)"]
+    SYS(("0.0 Application de manipulation<br/>de QR / EAN13"))
+
+    USER --> |"Image brute QR/EAN13 ou code saisi"| SYS
+    SYS --> |"Donnees produit structurees & messages d'etat"| USER
+
+    style USER fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a
+    style SYS fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0369a1
+```
+
+
+--------------------------------------------------------------------------------
+2. DFD NIVEAU 1 — FLUX DE DONNEES FONCTIONNELS (NORME YOURDON)
+--------------------------------------------------------------------------------
+```mermaid
+flowchart TD
+    %% Entite externe
+    USER["👤 [Utilisateur]"]
+
+    %% Les 4 processus fonctionnels correspondant exactement aux 4 services
+    P1(("1.0 Acquerir & Restituer<br/>(IHM Web)"))
+    P2(("2.0 Orchestrer les flux<br/>(Ambassador / API)"))
+    P3(("3.0 Decoder & Normaliser<br/>(OCR Process)"))
+    P4(("4.0 Persister & Gerer le cache<br/>(Data Access)"))
+
+    %% Magasins de donnees internes rattaches au Data Access
+    DS1[("D1 || Cache memoire temporaire (TTL) ||")]
+    DS2[("D2 || Base de donnees persistante ||")]
+
+    %% Flux nommes
+    USER --> |"Image brute ou code saisi"| P1
+    P1 --> |"Resultat affiche & alertes"| USER
+
+    P1 --> |"Requete de traitement"| P2
+    P2 --> |"Structure de reponse consolidee"| P1
+
+    P2 --> |"Image matricielle brute"| P3
+    P3 --> |"Valeur decodee et normalisee"| P2
+
+    P2 --> |"Demande d'information produit"| P4
+    P4 --> |"Fiche produit enrichie"| P2
+
+    %% Flux internes Data Access
+    P4 <--> |"Lecture / Ecriture cle-valeur avec TTL"| DS1
+    P4 <--> |"Requetes de consultation / insertion"| DS2
+
+    style USER fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a
+    style P1 fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+    style P2 fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+    style P3 fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+    style P4 fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+    style DS1 fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#92400e
+    style DS2 fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#92400e
+```
+
+
+
+================================================================================
+PARTIE 4 : DIAGRAMME DE SEQUENCE UML N1
+================================================================================
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant IHM as IHM Web
+    participant AMB as Ambassador / API
+    participant OCR as OCR Process
+    participant DA as Data Access
+    participant BDD as Base de Donnees
+
+    %% 1. Declenchement
+    U ->> IHM: 1. Depose une image (QR / EAN13) ou saisit un code
+    IHM ->> AMB: 2. Transmet la demande de decodage
+    activate AMB
+
+    %% 2. Traitement d'image et decodage
+    AMB ->> OCR: 3. Demande l'extraction et normalisation (Image)
+    activate OCR
+
+    loop Pipeline de filtres d'image (Grayscale -> CLAHE -> Otsu)
+        OCR ->> OCR: Pretraitement & tentative de decodage
+    end
+
+    alt Echec total de lecture
+        OCR -->> AMB: Notification d'echec (Code non detecte)
+        AMB -->> IHM: Retour d'erreur structuree
+        IHM -->> U: Alerte : "Image non reconnue"
+    else Decodage et normalisation reussis
+        OCR ->> OCR: Controle checksum et normalisation
+        OCR -->> AMB: Valeur decodee et type de code valides
+        deactivate OCR
+
+        %% 3. Consultation du Data Access (qui gere son cache en interne)
+        AMB ->> DA: 4. Demande la fiche produit (Code normalise)
+        activate DA
+
+        DA ->> DA: Verification presence en Cache memoire
+
+        alt Cache HIT (Donnee memorisee disponible)
+            DA -->> AMB: Fiche produit retournee depuis le Cache
+        else Cache MISS (Donnee absente ou expiree)
+            DA ->> BDD: 5. Recherche la reference produit
+            activate BDD
+            BDD -->> DA: 6. Enregistrement produit trouve
+            deactivate BDD
+
+            DA ->> BDD: 7. Enregistre l'historique du scan
+
+            opt Mise en memoire rapide
+                DA ->> DA: Memorisation temporaire (Cle, Valeur, TTL)
+            end
+
+            DA -->> AMB: 8. Fiche produit consolidee
+        end
+        deactivate DA
+
+        %% 4. Restitution
+        AMB -->> IHM: 9. Reponse structuree finale
+        deactivate AMB
+        IHM -->> U: 10. Affichage de la fiche produit et du resultat
+    end
+```

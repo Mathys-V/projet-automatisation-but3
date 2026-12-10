@@ -1,0 +1,6 @@
+# Override de développement uniquement (Jalon J2 : accès Swagger sur http://localhost:5000/swagger)
+# Usage : docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build data-access
+services:
+  data-access:
+    ports:
+      - "5000:5000"
