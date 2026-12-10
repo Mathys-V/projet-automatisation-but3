@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="Page-1" name="Page-1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="420" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="a5_title" value="&lt;b&gt;Modèle Logique de Données (MLD) — Base PostgreSQL (Rôle dédié : app_qr)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=15;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="780" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_prod" value="&lt;b&gt;produit&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1e3a8a;strokeColor=#0f172a;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="300" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_prod_cols" value="&lt;u&gt;&lt;b&gt;id&lt;/b&gt;&lt;/u&gt; : SERIAL [PK]&lt;br/&gt;&lt;b&gt;code&lt;/b&gt; : VARCHAR(255) [UNIQUE, NOT NULL]&lt;br/&gt;&lt;b&gt;type_code&lt;/b&gt; : VARCHAR(10) [QR | EAN13]&lt;br/&gt;&lt;b&gt;nom&lt;/b&gt; : VARCHAR(150) [NOT NULL]&lt;br/&gt;&lt;b&gt;description&lt;/b&gt; : TEXT&lt;br/&gt;&lt;b&gt;prix&lt;/b&gt; : NUMERIC(10,2)&lt;br/&gt;&lt;b&gt;stock&lt;/b&gt; : INTEGER DEFAULT 0&lt;br/&gt;&lt;b&gt;created_at&lt;/b&gt; : TIMESTAMPTZ DEFAULT NOW()&lt;br/&gt;&lt;b&gt;updated_at&lt;/b&gt; : TIMESTAMPTZ DEFAULT NOW()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="110" width="300" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_scan" value="&lt;b&gt;scan_historique&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1e3a8a;strokeColor=#0f172a;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="500" y="80" width="310" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_scan_cols" value="&lt;u&gt;&lt;b&gt;id&lt;/b&gt;&lt;/u&gt; : SERIAL [PK]&lt;br/&gt;&lt;b&gt;code_lu&lt;/b&gt; : VARCHAR(255) [NOT NULL]&lt;br/&gt;&lt;b&gt;type_code&lt;/b&gt; : VARCHAR(10) [QR | EAN13]&lt;br/&gt;&lt;b&gt;statut&lt;/b&gt; : VARCHAR(20) [FOUND | NOT_FOUND | INVALID]&lt;br/&gt;&lt;b&gt;source&lt;/b&gt; : VARCHAR(15) [IMAGE | MANUAL]&lt;br/&gt;&lt;b&gt;produit_id&lt;/b&gt; : INTEGER [FK → produit.id, NULLABLE]&lt;br/&gt;&lt;b&gt;scanned_at&lt;/b&gt; : TIMESTAMPTZ DEFAULT NOW()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="500" y="110" width="310" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_rights" value="&lt;b&gt;Sécurité PostgreSQL (J1)&lt;/b&gt;&lt;br/&gt;• Utilisateur applicatif dédié : &lt;b&gt;app_qr&lt;/b&gt; (jamais le compte root &lt;i&gt;postgres&lt;/i&gt;)&lt;br/&gt;• Droits tables : &lt;i&gt;SELECT, INSERT, UPDATE&lt;/i&gt; sur &lt;b&gt;produit&lt;/b&gt; et &lt;b&gt;scan_historique&lt;/b&gt; (pas de DROP/CREATE)&lt;br/&gt;• Droits séquences (SERIAL) : &lt;i&gt;GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO app_qr&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;align=left;spacingLeft=12;fontColor=#92400e;" vertex="1" parent="1">
+          <mxGeometry x="60" y="315" width="750" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_fk" value="0..1  ───  0..N (ON DELETE SET NULL)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tbl_scan_cols" target="tbl_prod_cols">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

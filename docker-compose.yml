@@ -1,0 +1,115 @@
+services:
+  ihm:
+    build:
+      context: ./ihm
+    container_name: qr_ihm
+    ports:
+      - "8080:80"
+    environment:
+      - AMBASSADOR_URL=${AMBASSADOR_URL:-http://ambassador:8000}
+    depends_on:
+      ambassador:
+        condition: service_healthy
+    networks:
+      - front-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/ >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  ambassador:
+    build:
+      context: ./ambassador
+    container_name: qr_ambassador
+    environment:
+      - OCR_URL=${OCR_URL:-http://ocr-process:8001}
+      - DATA_ACCESS_URL=${DATA_ACCESS_URL:-http://data-access:5000}
+      - REQUEST_TIMEOUT=${REQUEST_TIMEOUT:-5.0}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    depends_on:
+      ocr-process:
+        condition: service_healthy
+      data-access:
+        condition: service_healthy
+    networks:
+      - front-net
+      - back-net
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  ocr-process:
+    build:
+      context: ./ocr-process
+    container_name: qr_ocr_process
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    networks:
+      - back-net
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8001/health')\""]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  data-access:
+    build:
+      context: ./data-access
+    container_name: qr_data_access
+    environment:
+      - ASPNETCORE_URLS=${ASPNETCORE_URLS:-http://+:5000}
+      - CACHE_TTL_SECONDS=${CACHE_TTL_SECONDS:-300}
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${APP_DB_USER};Password=${APP_DB_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - back-net
+      - data-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:5000/health >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: qr_postgres
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - APP_DB_USER=${APP_DB_USER}
+      - APP_DB_PASSWORD=${APP_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/01-init-user.sh:/docker-entrypoint-initdb.d/01-init-user.sh:ro
+      - ./db/02-schema.sql:/docker-entrypoint-initdb.d/02-schema.sql:ro
+    networks:
+      - data-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+networks:
+  front-net:
+    driver: bridge
+  back-net:
+    driver: bridge
+    internal: true
+  data-net:
+    driver: bridge
+    internal: true
+
+volumes:
+  pgdata:
