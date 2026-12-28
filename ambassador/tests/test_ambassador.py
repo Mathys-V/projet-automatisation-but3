@@ -16,10 +16,10 @@ def make_test_client(handler) -> TestClient:
     return TestClient(app)
 
 
-SAMPLE_PRODUCT = {
+SAMPLE_PRODUCT_DA = {
     "id": 42,
     "code": "3017620422003",
-    "type_code": "EAN13",
+    "typeCode": "EAN13",
     "nom": "Pâte à tartiner 400g",
     "description": "Pot verre",
     "prix": 3.49,
@@ -52,7 +52,7 @@ def test_scan_image_nominal_cache_miss_and_logs_scan() -> None:
                 },
             )
         if request.url.path == "/api/products/3017620422003":
-            return httpx.Response(200, json={"cache_hit": False, "product": SAMPLE_PRODUCT})
+            return httpx.Response(200, json={"cacheHit": False, "product": SAMPLE_PRODUCT_DA})
         if request.url.path == "/api/scans" and request.method == "POST":
             import json
             logged_scans.append(json.loads(request.content.decode()))
@@ -78,11 +78,11 @@ def test_scan_image_nominal_cache_miss_and_logs_scan() -> None:
 
     assert len(logged_scans) == 1
     assert logged_scans[0] == {
-        "code_lu": "3017620422003",
-        "type_code": "EAN13",
+        "codeLu": "3017620422003",
+        "typeCode": "EAN13",
         "statut": "FOUND",
         "source": "IMAGE",
-        "produit_id": 42,
+        "produitId": 42,
     }
 
 
@@ -96,7 +96,7 @@ def test_scan_image_cache_hit_still_logs_scan() -> None:
                 json={"type": "EAN13", "normalized_value": "3017620422003", "filter": "CLAHE", "engine": "zxing"},
             )
         if request.url.path == "/api/products/3017620422003":
-            return httpx.Response(200, json={"cache_hit": True, "product": SAMPLE_PRODUCT})
+            return httpx.Response(200, json={"cacheHit": True, "product": SAMPLE_PRODUCT_DA})
         if request.url.path == "/api/scans":
             import json
             logged_scans.append(json.loads(request.content.decode()))
@@ -163,7 +163,7 @@ def test_scan_image_product_not_found_logs_not_found() -> None:
     assert resp.json()["code"] == "QR-INCONNU-99"
     assert len(logged_scans) == 1
     assert logged_scans[0]["statut"] == "NOT_FOUND"
-    assert logged_scans[0]["produit_id"] is None
+    assert logged_scans[0]["produitId"] is None
 
 
 def test_scan_image_returns_502_when_ocr_down() -> None:
@@ -186,7 +186,7 @@ def test_scan_code_nominal_and_invalid() -> None:
                 return httpx.Response(400, json={"error": "Checksum EAN13 invalide"})
             return httpx.Response(200, json={"valid": True, "type": "EAN13", "normalized_value": "3017620422003"})
         if request.url.path == "/api/products/3017620422003":
-            return httpx.Response(200, json={"cache_hit": True, "product": SAMPLE_PRODUCT})
+            return httpx.Response(200, json={"cacheHit": True, "product": SAMPLE_PRODUCT_DA})
         if request.url.path == "/api/scans":
             import json
             logged_scans.append(json.loads(request.content.decode()))
@@ -212,14 +212,14 @@ def test_scan_code_nominal_and_invalid() -> None:
 def test_products_crud_and_history_relays() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/api/products" and request.method == "GET":
-            return httpx.Response(200, json=[SAMPLE_PRODUCT])
+            return httpx.Response(200, json=[SAMPLE_PRODUCT_DA])
         if request.url.path == "/api/products" and request.method == "POST":
-            return httpx.Response(201, json=SAMPLE_PRODUCT)
+            return httpx.Response(201, json=SAMPLE_PRODUCT_DA)
         if request.url.path == "/api/products/3017620422003" and request.method == "PUT":
-            return httpx.Response(200, json={**SAMPLE_PRODUCT, "prix": 3.99})
+            return httpx.Response(200, json={**SAMPLE_PRODUCT_DA, "prix": 3.99})
         if request.url.path == "/api/scans" and request.method == "GET":
             assert request.url.params.get("limit") == "20"
-            return httpx.Response(200, json=[{"id": 1, "code_lu": "3017620422003", "statut": "FOUND"}])
+            return httpx.Response(200, json=[{"id": 1, "codeLu": "3017620422003", "typeCode": "EAN13", "statut": "FOUND", "source": "IMAGE"}])
         raise AssertionError(f"Unexpected request: {request.method} {request.url}")
 
     client = make_test_client(handler)

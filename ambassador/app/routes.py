@@ -35,6 +35,36 @@ def _extract_error(response: httpx.Response, fallback: str) -> str:
     return fallback
 
 
+def _normalize_product(raw: Any) -> Any:
+    if not isinstance(raw, dict):
+        return raw
+    return {
+        "id": raw.get("id"),
+        "code": raw.get("code"),
+        "type_code": raw.get("type_code") or raw.get("typeCode"),
+        "nom": raw.get("nom"),
+        "description": raw.get("description"),
+        "prix": raw.get("prix"),
+        "stock": raw.get("stock"),
+        "created_at": raw.get("created_at") or raw.get("createdAt"),
+        "updated_at": raw.get("updated_at") or raw.get("updatedAt"),
+    }
+
+
+def _normalize_scan(raw: Any) -> Any:
+    if not isinstance(raw, dict):
+        return raw
+    return {
+        "id": raw.get("id"),
+        "code_lu": raw.get("code_lu") or raw.get("codeLu"),
+        "type_code": raw.get("type_code") or raw.get("typeCode"),
+        "statut": raw.get("statut"),
+        "source": raw.get("source"),
+        "produit_id": raw.get("produit_id") if "produit_id" in raw else raw.get("produitId"),
+        "scanned_at": raw.get("scanned_at") or raw.get("scannedAt"),
+    }
+
+
 async def _log_scan(
     client: httpx.AsyncClient,
     settings: Settings,
@@ -46,11 +76,11 @@ async def _log_scan(
     produit_id: Optional[int],
 ) -> None:
     payload = {
-        "code_lu": code_lu,
-        "type_code": type_code,
+        "codeLu": code_lu,
+        "typeCode": type_code,
         "statut": statut,
         "source": source,
-        "produit_id": produit_id,
+        "produitId": produit_id,
     }
     try:
         resp = await client.post(f"{settings.data_access_url}/api/scans", json=payload)
@@ -110,8 +140,8 @@ async def _lookup_and_log(
         )
 
     da_data = da_resp.json()
-    product = da_data.get("product")
-    cache_hit = bool(da_data.get("cache_hit", False))
+    product = _normalize_product(da_data.get("product"))
+    cache_hit = bool(da_data.get("cache_hit") if "cache_hit" in da_data else da_data.get("cacheHit", False))
     produit_id = product.get("id") if isinstance(product, dict) else None
 
     await _log_scan(
@@ -221,9 +251,8 @@ async def scan_code(
     if not cleaned:
         return JSONResponse(status_code=400, content={"error": "Le code saisi ne peut pas être vide"})
 
-    validate_body: dict[str, Any] = {"code": cleaned}
-    if payload.type is not None:
-        validate_body["type"] = payload.type
+    inferred_type = payload.type or ("EAN13" if cleaned.isdigit() and len(cleaned) == 13 else "QR")
+    validate_body: dict[str, Any] = {"code": cleaned, "type": inferred_type}
 
     try:
         ocr_resp = await client.post(f"{settings.ocr_url}/validate", json=validate_body)
@@ -245,7 +274,7 @@ async def scan_code(
 
     val_data = ocr_resp.json()
     normalized_code = str(val_data.get("normalized_value") or cleaned)
-    code_type = str(val_data.get("type") or payload.type or "QR").upper()
+    code_type = str(val_data.get("type") or inferred_type).upper()
 
     return await _lookup_and_log(
         client,
@@ -269,6 +298,9 @@ async def list_products(
 
     if resp.status_code >= 500:
         return JSONResponse(status_code=502, content={"error": "Erreur interne du service Data Access"})
+    if resp.status_code == 200:
+        data = resp.json()
+        return JSONResponse(status_code=200, content=[_normalize_product(p) for p in data])
     return JSONResponse(status_code=resp.status_code, content=resp.json())
 
 
@@ -278,10 +310,18 @@ async def create_product(
     settings: Settings = Depends(get_settings),
     client: httpx.AsyncClient = Depends(get_http_client),
 ) -> JSONResponse:
+    da_payload = {
+        "code": payload.code,
+        "typeCode": payload.type_code,
+        "nom": payload.nom,
+        "description": payload.description,
+        "prix": payload.prix,
+        "stock": payload.stock,
+    }
     try:
         resp = await client.post(
             f"{settings.data_access_url}/api/products",
-            json=payload.model_dump(),
+            json=da_payload,
         )
     except httpx.RequestError as exc:
         logger.error("Erreur appel POST /api/products: %s", exc)
@@ -289,6 +329,8 @@ async def create_product(
 
     if resp.status_code >= 500:
         return JSONResponse(status_code=502, content={"error": "Erreur interne du service Data Access"})
+    if resp.status_code == 201:
+        return JSONResponse(status_code=201, content=_normalize_product(resp.json()))
     return JSONResponse(status_code=resp.status_code, content=resp.json())
 
 
@@ -311,6 +353,8 @@ async def update_product(
 
     if resp.status_code >= 500:
         return JSONResponse(status_code=502, content={"error": "Erreur interne du service Data Access"})
+    if resp.status_code == 200:
+        return JSONResponse(status_code=200, content=_normalize_product(resp.json()))
     return JSONResponse(status_code=resp.status_code, content=resp.json())
 
 
@@ -328,4 +372,7 @@ async def scans_history(
 
     if resp.status_code >= 500:
         return JSONResponse(status_code=502, content={"error": "Erreur interne du service Data Access"})
+    if resp.status_code == 200:
+        data = resp.json()
+        return JSONResponse(status_code=200, content=[_normalize_scan(s) for s in data])
     return JSONResponse(status_code=resp.status_code, content=resp.json())
