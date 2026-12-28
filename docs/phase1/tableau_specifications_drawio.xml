@@ -1,0 +1,292 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="Page-1" name="Page-1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="spec_container" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1040" height="452" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_title" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry width="1040" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_title" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;SPÉCIFICATIONS FONCTIONNELLES DE NIVEAU 2 (AHF)&lt;/font&gt;&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=1;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=12;fontColor=#000000;" vertex="1" parent="spec_r_title">
+          <mxGeometry width="1040" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_header" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="36" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_hc_0" value="&lt;b&gt;ID&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=1;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_header">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_hc_1" value="&lt;b&gt;Nom de la fonction&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=1;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_header">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_hc_2" value="&lt;b&gt;Valeur ajoutée&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=1;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_header">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_hc_3" value="&lt;b&gt;Entrées&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=1;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_header">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_hc_4" value="&lt;b&gt;Sorties&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=1;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_header">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_hc_5" value="&lt;b&gt;Principe algorithmique / Règles métier&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=1;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_header">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="68" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_0_0" value="&lt;b&gt;F1.1&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_0">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_0_1" value="Acquérir l&#x27;image ou saisir le code" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_0">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_0_2" value="Capture numérique ou saisie de secours" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_0">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_0_3" value="Image brute ou chaîne saisie" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_0">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_0_4" value="Image binaire ou chaîne nettoyée" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_0">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_0_5" value="Vérification présence fichier ou validation saisie" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_0">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="100" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_1_0" value="&lt;b&gt;F1.2&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_1">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_1_1" value="Émettre la demande au point d&#x27;entrée" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_1">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_1_2" value="Encapsulation en requête HTTP normalisée" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_1">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_1_3" value="Image ou chaîne (F1.1)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_1">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_1_4" value="Requête HTTP POST vers :8080" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_1">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_1_5" value="Préparation payload, émission asynchrone fetch" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_1">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="132" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_2_0" value="&lt;b&gt;F1.3&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_2">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_2_1" value="Restituer les fiches et statuts" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_2">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_2_2" value="Rendre intelligibles les données et alertes" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_2">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_2_3" value="Payload JSON consolidé" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_2">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_2_4" value="Rendu DOM (carte produit, alerte UI)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_2">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_2_5" value="Parsing JSON et mise à jour dynamique de la vue" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_2">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="164" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_3_0" value="&lt;b&gt;F2.1&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_3">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_3_1" value="Valider la conformité des paramètres" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_3">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_3_2" value="Protection amont contre requêtes corrompues" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_3">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_3_3" value="Requête HTTP brute" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_3">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_3_4" value="Paramètres validés ou HTTP 400" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_3">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_3_5" value="Contrôle taille (&lt; 5 Mo), types MIME et headers" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_3">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="196" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_4_0" value="&lt;b&gt;F2.2&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_4">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_4_1" value="Coordonner les appels inter-services" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_4">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_4_2" value="Orchestration séquentielle sans couplage" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_4">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_4_3" value="Paramètres validés" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_4">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_4_4" value="Données consolidées bout-en-bout" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_4">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_4_5" value="Chaînage : Appel OCR -&gt; Réception -&gt; Appel DA" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_4">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="228" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_5_0" value="&lt;b&gt;F2.3&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_5">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_5_1" value="Structurer et expédier la réponse JSON" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_5">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_5_2" value="Harmonisation du schéma de restitution" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_5">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_5_3" value="Données partielles OCR et DA" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_5">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_5_4" value="Réponse JSON unifiée (200, 404, 502)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_5">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_5_5" value="Formatage standardisé {status, code, data}" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_5">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_6" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="260" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_6_0" value="&lt;b&gt;F3.1&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_6">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_6_1" value="Prétraiter et filtrer l&#x27;image" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_6">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_6_2" value="Maximise lisibilité des codes dégradés" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_6">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_6_3" value="Matrice image brute" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_6">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_6_4" value="Image filtrée et binarisée" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_6">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_6_5" value="Pipeline : Niveaux de gris -&gt; CLAHE -&gt; Otsu" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_6">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_7" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="292" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_7_0" value="&lt;b&gt;F3.2&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_7">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_7_1" value="Détecter et décoder les symboles" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_7">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_7_2" value="Localise mires et extrait charge utile" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_7">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_7_3" value="Image prétraitée (F3.1)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_7">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_7_4" value="Chaîne brute décodée et symbologie" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_7">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_7_5" value="Détection mires -&gt; décodage Reed-Solomon/UPC" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_7">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_8" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="324" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_8_0" value="&lt;b&gt;F3.3&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_8">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_8_1" value="Normaliser et contrôler la validité" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_8">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_8_2" value="Garantit intégrité de la valeur extraite" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_8">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_8_3" value="Chaîne brute (F3.2)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_8">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_8_4" value="Valeur normalisée (GTIN-13 / QR)" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_8">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_8_5" value="Contrôle clé checksum modulo 10 ou regex" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_8">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_9" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="356" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_9_0" value="&lt;b&gt;F4.1&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_9">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_9_1" value="Interroger et actualiser le cache" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_9">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_9_2" value="Réduit latence et évite requêtes répétées" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_9">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_9_3" value="Clé produit normalisée" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_9">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_9_4" value="Fiche produit (HIT) ou MISS" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_9">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_9_5" value="Lookup mémoire clé-valeur avec TTL et LRU" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_9">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_10" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="388" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_10_0" value="&lt;b&gt;F4.2&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_10">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_10_1" value="Extraire les références produits" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_10">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_10_2" value="Récupère données officielles du référentiel" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_10">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_10_3" value="Clé produit normalisée" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_10">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_10_4" value="Fiche produit structurée" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_10">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_10_5" value="Requête SQL préparée indexée sur code produit" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_10">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_r_11" value="" style="shape=tableRow;horizontal=0;startSize=0;swimsheetHead=0;swimlaneBody=0;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#ffffff;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="spec_container">
+          <mxGeometry y="420" width="1040" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_11_0" value="&lt;b&gt;F4.3&lt;/b&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_11">
+          <mxGeometry width="60" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_11_1" value="Enregistrer historique et nouveaux scans" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_11">
+          <mxGeometry width="190" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_11_2" value="Traçabilité continue des scans" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_11">
+          <mxGeometry width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_11_3" value="ID produit, timestamp, statut" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_11">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_11_4" value="Confirmation insertion SQL" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_11">
+          <mxGeometry width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec_c_11_5" value="Transaction SQL INSERT avec commit / rollback" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=#ffffff;strokeColor=#000000;top=0;left=0;bottom=0;right=0;overflow=hidden;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontColor=#000000;" vertex="1" parent="spec_r_11">
+          <mxGeometry width="310" height="32" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
