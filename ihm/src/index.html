@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scanner QR / EAN13 — R5.A.7</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Scanner QR / EAN13</h1>
+        <p class="subtitle">Acquisition optique, décodage OCR &amp; consultation référentiel produit</p>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Navigation principale">
+        <button class="tab active" data-tab="scanner" role="tab" aria-selected="true">Scanner</button>
+        <button class="tab" data-tab="products" role="tab" aria-selected="false">Catalogue</button>
+        <button class="tab" data-tab="history" role="tab" aria-selected="false">Historique</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ONGLET 1 : SCANNER -->
+    <section id="tab-scanner" class="panel active" role="tabpanel">
+      <div class="grid-2">
+        <!-- Upload Image -->
+        <article class="card">
+          <h2>Acquisition par image</h2>
+          <p class="hint">PNG, JPEG ou WEBP (5 Mo maximum)</p>
+          <form id="image-form">
+            <label id="drop-zone" class="drop-zone" for="image-input">
+              <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              <span id="drop-label">Cliquez ou déposez une image QR / EAN13 ici</span>
+              <img id="image-preview" class="preview hidden" alt="Aperçu de l'image sélectionnée" />
+            </label>
+            <button type="submit" id="image-submit" class="btn btn-primary" disabled>
+              Décoder &amp; Rechercher
+            </button>
+          </form>
+        </article>
+
+        <!-- Saisie Manuelle -->
+        <article class="card">
+          <h2>Saisie manuelle d'un code</h2>
+          <p class="hint">Validation syntaxique + checksum EAN13 avant consultation</p>
+          <form id="manual-form" class="stack">
+            <div class="field">
+              <label for="manual-type">Type de code</label>
+              <select id="manual-type">
+                <option value="EAN13">EAN13 (13 chiffres)</option>
+                <option value="QR">QR Code (texte / URL / réf.)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="manual-code">Valeur du code</label>
+              <input
+                id="manual-code"
+                type="text"
+                maxlength="255"
+                placeholder="Ex : 3017620422003"
+                autocomplete="off"
+                required
+              />
+            </div>
+            <button type="submit" id="manual-submit" class="btn btn-primary">
+              Valider &amp; Consulter
+            </button>
+          </form>
+        </article>
+      </div>
+
+      <!-- Zone d'alerte / Résultat -->
+      <div id="scan-feedback" class="alert hidden" role="status" aria-live="polite"></div>
+
+      <article id="result-card" class="card result-card hidden">
+        <div class="result-header">
+          <div>
+            <span id="res-type" class="badge badge-info">EAN13</span>
+            <span id="res-source" class="badge badge-neutral">IMAGE</span>
+            <span id="res-cache" class="badge">CACHE</span>
+          </div>
+          <code id="res-code" class="code-pill"></code>
+        </div>
+        <h3 id="res-name"></h3>
+        <p id="res-desc" class="muted"></p>
+        <div class="metrics">
+          <div class="metric">
+            <span class="metric-label">Prix</span>
+            <strong id="res-price">—</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Stock</span>
+            <strong id="res-stock">—</strong>
+          </div>
+          <div class="metric" id="res-ocr-wrap">
+            <span class="metric-label">Pipeline OCR</span>
+            <strong id="res-ocr">—</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ONGLET 2 : CATALOGUE PRODUITS -->
+    <section id="tab-products" class="panel" role="tabpanel">
+      <div class="section-head">
+        <h2>Référentiel produits</h2>
+        <button id="refresh-products" class="btn btn-secondary">Actualiser</button>
+      </div>
+
+      <article class="card">
+        <h3 id="product-form-title">Ajouter un produit</h3>
+        <form id="product-form" class="form-grid">
+          <div class="field">
+            <label for="prod-code">Code</label>
+            <input id="prod-code" type="text" maxlength="255" required placeholder="3017620422003" />
+          </div>
+          <div class="field">
+            <label for="prod-type">Type</label>
+            <select id="prod-type">
+              <option value="EAN13">EAN13</option>
+              <option value="QR">QR</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prod-nom">Nom</label>
+            <input id="prod-nom" type="text" maxlength="150" required placeholder="Nom du produit" />
+          </div>
+          <div class="field">
+            <label for="prod-prix">Prix (€)</label>
+            <input id="prod-prix" type="number" step="0.01" min="0" required placeholder="9.99" />
+          </div>
+          <div class="field">
+            <label for="prod-stock">Stock</label>
+            <input id="prod-stock" type="number" min="0" value="0" required />
+          </div>
+          <div class="field field-full">
+            <label for="prod-desc">Description</label>
+            <input id="prod-desc" type="text" placeholder="Description optionnelle" />
+          </div>
+          <div class="form-actions field-full">
+            <button type="submit" id="prod-submit" class="btn btn-primary">Enregistrer</button>
+            <button type="button" id="prod-cancel" class="btn btn-secondary hidden">Annuler la modification</button>
+          </div>
+        </form>
+        <div id="product-feedback" class="alert hidden" role="status"></div>
+      </article>
+
+      <article class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Type</th>
+                <th>Nom</th>
+                <th>Prix</th>
+                <th>Stock</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody">
+              <tr><td colspan="6" class="empty">Chargement...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ONGLET 3 : HISTORIQUE -->
+    <section id="tab-history" class="panel" role="tabpanel">
+      <div class="section-head">
+        <h2>Historique des scans (50 derniers)</h2>
+        <button id="refresh-history" class="btn btn-secondary">Actualiser</button>
+      </div>
+      <div id="history-feedback" class="alert hidden" role="status"></div>
+      <article class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Code lu</th>
+                <th>Type</th>
+                <th>Source</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr><td colspan="5" class="empty">Chargement...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
