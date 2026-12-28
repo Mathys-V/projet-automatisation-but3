@@ -92,6 +92,7 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./db/01-init-user.sh:/docker-entrypoint-initdb.d/01-init-user.sh:ro
       - ./db/02-schema.sql:/docker-entrypoint-initdb.d/02-schema.sql:ro
+      - ./db/03-grant-user.sh:/docker-entrypoint-initdb.d/03-grant-user.sh:ro
     networks:
       - data-net
     healthcheck:
