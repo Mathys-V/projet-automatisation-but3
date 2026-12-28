@@ -33,7 +33,7 @@
             <label id="drop-zone" class="drop-zone" for="image-input">
               <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
               <span id="drop-label">Cliquez ou déposez une image QR / EAN13 ici</span>
-              <img id="image-preview" class="preview hidden" alt="Aperçu de l'image sélectionnée" />
+              <img id="image-preview" class="preview hidden" alt="Aperçu du code sélectionné" />
             </label>
             <button type="submit" id="image-submit" class="btn btn-primary" disabled>
               Décoder &amp; Rechercher
@@ -72,7 +72,7 @@
       </div>
 
       <!-- Zone d'alerte / Résultat -->
-      <div id="scan-feedback" class="alert hidden" role="status" aria-live="polite"></div>
+      <output id="scan-feedback" class="alert hidden" aria-live="polite"></output>
 
       <article id="result-card" class="card result-card hidden">
         <div class="result-header">
@@ -144,7 +144,7 @@
             <button type="button" id="prod-cancel" class="btn btn-secondary hidden">Annuler la modification</button>
           </div>
         </form>
-        <div id="product-feedback" class="alert hidden" role="status"></div>
+        <output id="product-feedback" class="alert hidden"></output>
       </article>
 
       <article class="card">
@@ -174,7 +174,7 @@
         <h2>Historique des scans (50 derniers)</h2>
         <button id="refresh-history" class="btn btn-secondary">Actualiser</button>
       </div>
-      <div id="history-feedback" class="alert hidden" role="status"></div>
+      <output id="history-feedback" class="alert hidden"></output>
       <article class="card">
         <div class="table-wrap">
           <table>

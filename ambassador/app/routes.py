@@ -11,6 +11,9 @@ from app.schemas import ProductCreateRequest, ProductUpdateRequest, ScanCodeRequ
 
 logger = logging.getLogger("ambassador")
 
+ERR_DA_UNAVAILABLE = "Service Data Access indisponible"
+ERR_DA_INTERNAL = "Erreur interne du service Data Access"
+
 ALLOWED_MIME_TYPES = {
     "image/png",
     "image/jpeg",
@@ -103,13 +106,13 @@ async def _lookup_and_log(
     encoded_code = quote(code, safe="")
     try:
         da_resp = await client.get(f"{settings.data_access_url}/api/products/{encoded_code}")
-    except httpx.RequestError as exc:
-        logger.error("Erreur appel data-access: %s", exc)
-        return JSONResponse(status_code=502, content={"error": "Service Data Access indisponible"})
+    except httpx.RequestError:
+        logger.exception("Erreur appel data-access")
+        return JSONResponse(status_code=502, content={"error": ERR_DA_UNAVAILABLE})
 
     if da_resp.status_code >= 500:
         logger.error("data-access a retourné %s", da_resp.status_code)
-        return JSONResponse(status_code=502, content={"error": "Erreur interne du service Data Access"})
+        return JSONResponse(status_code=502, content={"error": ERR_DA_INTERNAL})
 
     if da_resp.status_code == 404:
         await _log_scan(
@@ -203,8 +206,8 @@ async def scan_image(
             f"{settings.ocr_url}/decode",
             files={"file": (filename, content, content_type)},
         )
-    except httpx.RequestError as exc:
-        logger.error("Erreur appel ocr-process: %s", exc)
+    except httpx.RequestError:
+        logger.exception("Erreur appel ocr-process")
         return JSONResponse(status_code=502, content={"error": "Service OCR indisponible"})
 
     if ocr_resp.status_code >= 500:
@@ -256,8 +259,8 @@ async def scan_code(
 
     try:
         ocr_resp = await client.post(f"{settings.ocr_url}/validate", json=validate_body)
-    except httpx.RequestError as exc:
-        logger.error("Erreur appel ocr-process/validate: %s", exc)
+    except httpx.RequestError:
+        logger.exception("Erreur appel ocr-process/validate")
         return JSONResponse(status_code=502, content={"error": "Service OCR indisponible"})
 
     if ocr_resp.status_code >= 500:
@@ -292,12 +295,12 @@ async def list_products(
 ) -> JSONResponse:
     try:
         resp = await client.get(f"{settings.data_access_url}/api/products")
-    except httpx.RequestError as exc:
-        logger.error("Erreur appel GET /api/products: %s", exc)
-        return JSONResponse(status_code=502, content={"error": "Service Data Access indisponible"})
+    except httpx.RequestError:
+        logger.exception("Erreur appel GET /api/products")
+        return JSONResponse(status_code=502, content={"error": ERR_DA_UNAVAILABLE})
 
     if resp.status_code >= 500:
-        return JSONResponse(status_code=502, content={"error": "Erreur interne du service Data Access"})
+        return JSONResponse(status_code=502, content={"error": ERR_DA_INTERNAL})
     if resp.status_code == 200:
         data = resp.json()
         return JSONResponse(status_code=200, content=[_normalize_product(p) for p in data])
@@ -323,12 +326,12 @@ async def create_product(
             f"{settings.data_access_url}/api/products",
             json=da_payload,
         )
-    except httpx.RequestError as exc:
-        logger.error("Erreur appel POST /api/products: %s", exc)
-        return JSONResponse(status_code=502, content={"error": "Service Data Access indisponible"})
+    except httpx.RequestError:
+        logger.exception("Erreur appel POST /api/products")
+        return JSONResponse(status_code=502, content={"error": ERR_DA_UNAVAILABLE})
 
     if resp.status_code >= 500:
-        return JSONResponse(status_code=502, content={"error": "Erreur interne du service Data Access"})
+        return JSONResponse(status_code=502, content={"error": ERR_DA_INTERNAL})
     if resp.status_code == 201:
         return JSONResponse(status_code=201, content=_normalize_product(resp.json()))
     return JSONResponse(status_code=resp.status_code, content=resp.json())
@@ -347,12 +350,12 @@ async def update_product(
             f"{settings.data_access_url}/api/products/{encoded_code}",
             json=payload.model_dump(),
         )
-    except httpx.RequestError as exc:
-        logger.error("Erreur appel PUT /api/products/%s: %s", code, exc)
-        return JSONResponse(status_code=502, content={"error": "Service Data Access indisponible"})
+    except httpx.RequestError:
+        logger.exception("Erreur appel PUT /api/products")
+        return JSONResponse(status_code=502, content={"error": ERR_DA_UNAVAILABLE})
 
     if resp.status_code >= 500:
-        return JSONResponse(status_code=502, content={"error": "Erreur interne du service Data Access"})
+        return JSONResponse(status_code=502, content={"error": ERR_DA_INTERNAL})
     if resp.status_code == 200:
         return JSONResponse(status_code=200, content=_normalize_product(resp.json()))
     return JSONResponse(status_code=resp.status_code, content=resp.json())
@@ -366,12 +369,12 @@ async def scans_history(
 ) -> JSONResponse:
     try:
         resp = await client.get(f"{settings.data_access_url}/api/scans", params={"limit": limit})
-    except httpx.RequestError as exc:
-        logger.error("Erreur appel GET /api/scans: %s", exc)
-        return JSONResponse(status_code=502, content={"error": "Service Data Access indisponible"})
+    except httpx.RequestError:
+        logger.exception("Erreur appel GET /api/scans")
+        return JSONResponse(status_code=502, content={"error": ERR_DA_UNAVAILABLE})
 
     if resp.status_code >= 500:
-        return JSONResponse(status_code=502, content={"error": "Erreur interne du service Data Access"})
+        return JSONResponse(status_code=502, content={"error": ERR_DA_INTERNAL})
     if resp.status_code == 200:
         data = resp.json()
         return JSONResponse(status_code=200, content=[_normalize_scan(s) for s in data])

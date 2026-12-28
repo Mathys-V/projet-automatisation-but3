@@ -83,8 +83,9 @@
   }
 
   imageInput.addEventListener("change", () => {
-    if (imageInput.files && imageInput.files[0]) {
-      selectFile(imageInput.files[0]);
+    const file = imageInput.files?.[0];
+    if (file) {
+      selectFile(file);
     }
   });
 
@@ -100,8 +101,9 @@
   dropZone.addEventListener("drop", (e) => {
     e.preventDefault();
     dropZone.classList.remove("dragover");
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      selectFile(e.dataTransfer.files[0]);
+    const file = e.dataTransfer.files?.[0];
+    if (file) {
+      selectFile(file);
     }
   });
 
@@ -156,7 +158,7 @@
       });
       const data = await parseJsonSafe(resp);
       if (!resp.ok) {
-        const msg = (data && data.error) || `Erreur HTTP ${resp.status}`;
+        const msg = data?.error || `Erreur HTTP ${resp.status}`;
         showAlert(scanFeedback, msg, "error");
         return;
       }
@@ -197,7 +199,7 @@
       });
       const data = await parseJsonSafe(resp);
       if (!resp.ok) {
-        const msg = (data && data.error) || `Erreur HTTP ${resp.status}`;
+        const msg = data?.error || `Erreur HTTP ${resp.status}`;
         showAlert(scanFeedback, msg, "error");
         return;
       }
@@ -330,7 +332,7 @@
       });
       const data = await parseJsonSafe(resp);
       if (!resp.ok) {
-        const msg = (data && data.error) || `Erreur HTTP ${resp.status}`;
+        const msg = data?.error || `Erreur HTTP ${resp.status}`;
         showAlert(productFeedback, msg, "error");
         return;
       }
