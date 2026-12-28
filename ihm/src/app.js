@@ -24,8 +24,8 @@
       panels.forEach((p) => {
         p.classList.toggle("active", p.id === `tab-${target}`);
       });
-      if (target === "products") loadProducts();
-      if (target === "history") loadHistory();
+      if (target === "products") void loadProducts();
+      if (target === "history") void loadHistory();
     });
   });
 
@@ -295,7 +295,9 @@
     }
   }
 
-  document.getElementById("refresh-products").addEventListener("click", loadProducts);
+  document.getElementById("refresh-products").addEventListener("click", () => {
+    void loadProducts();
+  });
 
   productForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -389,5 +391,7 @@
     }
   }
 
-  document.getElementById("refresh-history").addEventListener("click", loadHistory);
+  document.getElementById("refresh-history").addEventListener("click", () => {
+    void loadHistory();
+  });
 })();
