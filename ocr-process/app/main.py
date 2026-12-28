@@ -29,7 +29,7 @@ class ValidateRequest(BaseModel):
 
 def _sanitize_log_value(value: str | None) -> str:
     """Supprime les retours à la ligne et caractères de contrôle pour éviter l'injection de logs."""
-    cleaned = re.sub(r"[\r\n\t\x00-\x1f\x7f]", "_", value or "unknown")
+    cleaned = re.sub(r"[\x00-\x1f\x7f]", "_", value or "unknown")
     return cleaned[:120]
 
 
