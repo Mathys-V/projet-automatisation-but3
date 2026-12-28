@@ -8,7 +8,7 @@ Application microservices conteneurisée avec Docker Compose permettant l'acquis
 
 | Service Docker | Rôle | Technologie / Image | Port interne | Port hôte | Réseaux |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **`ihm`** | Interface Web statique + Reverse-Proxy `/api/*` | `nginxinc/nginx-unprivileged:1.27-alpine` + HTML/CSS/JS | `8080` | **`8080:8080`** | `front-net` |
+| **`ihm`** | Interface Web statique + Reverse-Proxy `/api/*` | `nginx:1.27-alpine` (non-root) + HTML/CSS/JS | `80` | **`8080:80`** | `front-net` |
 | **`ambassador`** | Orchestration, validation & agrégation JSON | `python:3.12-slim` (FastAPI) | `8000` | *Aucun* | `front-net`, `back-net` |
 | **`ocr-process`** | Prétraitement OpenCV + décodage (`pyzbar`/`zxing-cpp`) | `python:3.12-slim` (FastAPI) | `8001` | *Aucun* | `back-net` |
 | **`data-access`** | Accès exclusif PostgreSQL + `IMemoryCache` + Swagger | `aspnet:8.0-alpine` (C# .NET 8) | `5000` | *Aucun* | `back-net`, `data-net` |
