@@ -1,5 +1,8 @@
 import logging
 import os
+import re
+from typing import Annotated
+
 import cv2
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -24,12 +27,23 @@ class ValidateRequest(BaseModel):
     type: str
 
 
+def _sanitize_log_value(value: str | None) -> str:
+    """Supprime les retours à la ligne et caractères de contrôle pour éviter l'injection de logs."""
+    cleaned = re.sub(r"[\r\n\t\x00-\x1f\x7f]", "_", value or "unknown")
+    return cleaned[:120]
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
 
 
-@app.post("/validate")
+@app.post(
+    "/validate",
+    responses={
+        400: {"description": "Syntaxe ou clé checksum EAN-13 invalide"},
+    },
+)
 def validate_code(payload: ValidateRequest):
     is_valid, norm_type, norm_value, err = validate_and_normalize(payload.code, payload.type)
     if not is_valid:
@@ -41,8 +55,14 @@ def validate_code(payload: ValidateRequest):
     }
 
 
-@app.post("/decode")
-async def decode_image(file: UploadFile = File(...)):
+@app.post(
+    "/decode",
+    responses={
+        400: {"description": "Fichier vide, trop volumineux, corrompu ou code invalide"},
+        422: {"description": "Aucun code QR ou EAN13 détecté sur l'image"},
+    },
+)
+async def decode_image(file: Annotated[UploadFile, File()]):
     raw_bytes = await file.read()
     if not raw_bytes:
         raise HTTPException(status_code=400, detail="Fichier image vide.")
@@ -65,7 +85,7 @@ async def decode_image(file: UploadFile = File(...)):
                 break
 
     if not scan_data.get("success"):
-        logger.warning("Aucun code détecté sur l'image '%s'", file.filename)
+        logger.warning("Aucun code détecté sur l'image '%s'", _sanitize_log_value(file.filename))
         raise HTTPException(status_code=422, detail="Aucun code QR ou EAN13 détecté sur l'image.")
 
     is_valid, norm_type, norm_value, err = validate_and_normalize(
