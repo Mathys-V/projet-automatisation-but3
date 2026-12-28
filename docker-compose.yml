@@ -5,6 +5,8 @@ services:
     container_name: qr_ihm
     ports:
       - "8080:80"
+    sysctls:
+      - net.ipv4.ip_unprivileged_port_start=80
     environment:
       - AMBASSADOR_URL=${AMBASSADOR_URL:-http://ambassador:8000}
     depends_on:
@@ -13,7 +15,7 @@ services:
     networks:
       - front-net
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:80/ >/dev/null 2>&1 || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/ >/dev/null 2>&1 || exit 1"]
       interval: 10s
       timeout: 3s
       retries: 5
